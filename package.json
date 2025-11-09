@@ -1,0 +1,245 @@
+{
+  "name": "codemuse101",
+  "displayName": "CodeMuse - AI Co-Developer",
+  "description": "AI co-developer that learns your coding style and becomes your collaborator",
+  "version": "1.0.1",
+  "publisher": "sucksome",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "assistant",
+    "gemini",
+    "refactor",
+    "learning"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codemuse.refactor",
+        "title": "CodeMuse: Refactor Code"
+      },
+      {
+        "command": "codemuse.explain",
+        "title": "CodeMuse: Explain Code"
+      },
+      {
+        "command": "codemuse.suggest",
+        "title": "CodeMuse: Suggest Improvement"
+      },
+      {
+        "command": "codemuse.generateComments",
+        "title": "CodeMuse: Generate Comments"
+      },
+      {
+        "command": "codemuse.debug",
+        "title": "CodeMuse: Debug This"
+      },
+      {
+        "command": "codemuse.searchGoogle",
+        "title": "CodeMuse: Search on Google"
+      },
+      {
+        "command": "codemuse.askChatGPT",
+        "title": "CodeMuse: Ask ChatGPT"
+      },
+      {
+        "command": "codemuse.openChat",
+        "title": "CodeMuse: Open Chat Panel"
+      },
+      {
+        "command": "codemuse.getHelp",
+        "title": "CodeMuse: Get Help (Stuck)"
+      },
+      {
+        "command": "codemuse.toggleLearning",
+        "title": "CodeMuse: Toggle Learning Mode"
+      },
+      {
+        "command": "codemuse.predictNextLines",
+        "title": "CodeMuse: Predict Next Lines (AI Copilot)"
+      },
+      {
+        "command": "codemuse.showUserId",
+        "title": "CodeMuse: Show My User ID"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "codemuse.refactor",
+          "when": "editorHasSelection",
+          "group": "codemuse@1"
+        },
+        {
+          "command": "codemuse.explain",
+          "when": "editorHasSelection",
+          "group": "codemuse@2"
+        },
+        {
+          "command": "codemuse.suggest",
+          "when": "editorHasSelection",
+          "group": "codemuse@3"
+        },
+        {
+          "command": "codemuse.generateComments",
+          "when": "editorHasSelection",
+          "group": "codemuse@4"
+        },
+        {
+          "command": "codemuse.debug",
+          "when": "editorHasSelection",
+          "group": "codemuse@5"
+        },
+        {
+          "command": "codemuse.searchGoogle",
+          "when": "editorHasSelection",
+          "group": "codemuse@6"
+        },
+        {
+          "command": "codemuse.askChatGPT",
+          "when": "editorHasSelection",
+          "group": "codemuse@7"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "codemuse.openChat",
+        "key": "ctrl+shift+c",
+        "mac": "cmd+shift+c"
+      },
+      {
+        "command": "codemuse.getHelp",
+        "key": "ctrl+shift+h",
+        "mac": "cmd+shift+h"
+      },
+      {
+        "command": "codemuse.predictNextLines",
+        "key": "ctrl+shift+p",
+        "mac": "cmd+shift+p"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codemuse-sidebar",
+          "title": "CodeMuse",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codemuse-sidebar": [
+        {
+          "type": "webview",
+          "id": "codemuse.chatView",
+          "name": "Chat"
+        },
+        {
+          "type": "webview",
+          "id": "codemuse.analyticsView",
+          "name": "Learning Analytics"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CodeMuse",
+      "properties": {
+        "codemuse.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Gemini API key (get from https://makersuite.google.com/app/apikey)",
+          "order": 1
+        },
+        "codemuse.learningMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable learning mode to track your coding patterns",
+          "order": 2
+        },
+        "codemuse.offlineMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Work offline without API calls (local analysis only)",
+          "order": 3
+        },
+        "codemuse.modelName": {
+          "type": "string",
+          "default": "gemini-2.5-flash",
+          "enum": [
+            "gemini-2.5-flash",
+            "gemini-2.5-flash-lite",
+            "gemini-2.0-flash"
+          ],
+          "description": "Gemini model to use (gemini-2.5-flash is FREE, fast, and latest!)",
+          "order": 4
+        },
+        "codemuse.enableAnalytics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable usage analytics and send events to dashboard",
+          "order": 5
+        },
+        "codemuse.dashboardApiEndpoint": {
+          "type": "string",
+          "default": "http://localhost:3001/api/log",
+          "description": "Backend API endpoint for analytics dashboard",
+          "order": 6
+        },
+        "codemuse.enablePredictiveCompletion": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable AI-powered predictive code completion (like Copilot)",
+          "order": 7
+        },
+        "codemuse.userId": {
+          "type": "string",
+          "default": "",
+          "description": "Your unique User ID for analytics dashboard (auto-generated). Copy this ID to view your analytics.",
+          "order": 8
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js --production",
+    "watch": "node esbuild.js --watch",
+    "compile": "tsc -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.8",
+    "@types/node": "^18.19.0",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vscode/vsce": "^2.22.0",
+    "esbuild": "^0.19.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "better-sqlite3": "^9.2.2",
+    "open": "^10.0.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/codemuse.git"
+  },
+  "license": "MIT"
+}
